@@ -1,0 +1,141 @@
+
+    * {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: #09090B;
+      color: #F4F4F5;
+    }
+
+    /* Mystery / Classified striped HP bar for Round 2 */
+    .mystery-hp-bar {
+      background: repeating-linear-gradient(
+        -45deg,
+        #18181B,
+        #18181B 8px,
+        #27272A 8px,
+        #27272A 16px
+      );
+      animation: stripeMove 1.6s linear infinite;
+    }
+
+    @keyframes stripeMove {
+      0% { background-position: 0 0; }
+      100% { background-position: 22.6px 0; }
+    }
+
+    /* Glowing Diagonal Slash Animation Overlay */
+    .slash-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-radius: 1.5rem;
+    }
+
+    .slash-line {
+      width: 160%;
+      height: 11px;
+      background: linear-gradient(90deg, transparent 0%, #ffffff 20%, #FF3B30 50%, #ffffff 80%, transparent 100%);
+      box-shadow: 0 0 22px 8px rgba(255, 59, 48, 0.95), 0 0 40px 14px rgba(255, 255, 255, 0.85);
+      transform: rotate(-25deg) scaleX(0);
+      transform-origin: center;
+      animation: slashCut 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .slash-flash {
+      position: absolute;
+      inset: 0;
+      background: rgba(255, 59, 48, 0.38);
+      animation: flashFade 0.45s ease-out forwards;
+    }
+
+    @keyframes slashCut {
+      0% { transform: rotate(-25deg) scaleX(0); opacity: 1; }
+      45% { transform: rotate(-25deg) scaleX(1.1); opacity: 1; }
+      100% { transform: rotate(-25deg) scaleX(1.2); opacity: 0; }
+    }
+
+    @keyframes flashFade {
+      0% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+
+    /* Card Shake when slashed */
+    .card-shake {
+      animation: cardImpact 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
+
+    @keyframes cardImpact {
+      0%, 100% { transform: translateX(0) rotate(0deg); }
+      20% { transform: translateX(-8px) rotate(-1.6deg); }
+      40% { transform: translateX(8px) rotate(1.6deg); }
+      60% { transform: translateX(-5px) rotate(-0.8deg); }
+      80% { transform: translateX(5px) rotate(0.8deg); }
+    }
+
+    /* Jumpscare Winner Animation */
+    .jumpscare-backdrop {
+      animation: backdropFlash 0.55s ease-out forwards;
+    }
+
+    @keyframes backdropFlash {
+      0% { background-color: #ffffff; }
+      26% { background-color: #FF3B30; }
+      100% { background-color: rgba(9, 9, 11, 0.96); }
+    }
+
+    .jumpscare-card {
+      animation: jumpscareBurst 0.65s cubic-bezier(0.175, 0.885, 0.32, 1.35) forwards;
+    }
+
+    @keyframes jumpscareBurst {
+      0% { transform: scale(0.1) rotate(-14deg); opacity: 0; }
+      60% { transform: scale(1.08) rotate(2deg); opacity: 1; }
+      80% { transform: scale(0.96) rotate(-1deg); }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+
+    .jumpscare-shake {
+      animation: screenJolt 0.45s ease-out 0.1s;
+    }
+
+    @keyframes screenJolt {
+      0%, 100% { transform: translate(0, 0); }
+      15% { transform: translate(-11px, 8px); }
+      30% { transform: translate(11px, -8px); }
+      45% { transform: translate(-8px, -6px); }
+      60% { transform: translate(8px, 6px); }
+      75% { transform: translate(-4px, 3px); }
+    }
+
+    .sunburst-rays {
+      background: repeating-conic-gradient(
+        from 0deg,
+        rgba(249, 115, 22, 0.24) 0deg 15deg,
+        transparent 15deg 30deg
+      );
+      animation: spinRays 14s linear infinite;
+    }
+
+    @keyframes spinRays {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Tie-breaker pulse */
+    .roulette-active {
+      transform: scale(1.025);
+      box-shadow: 0 0 0 3px #FF3B30, 0 16px 32px -6px rgba(255, 59, 48, 0.45);
+      transition: all 0.12s ease;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  
